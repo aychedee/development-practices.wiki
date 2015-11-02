@@ -114,6 +114,10 @@ The standard quote mark is the `"`. So prefer it, and only use `'` when required
 
 It's recommended to use the default style guide recommended by jsHint.
 
+### Angular
+
+Some interesting, perhaps controversial notes here: https://medium.com/@bluepnume/sane-scalable-angular-apps-are-tricky-but-not-impossible-lessons-learned-from-paypal-checkout-c5320558d4ef#.4n5c26gqb
+
 ### Golang
 
 Gofmt is pretty much all we need here
