@@ -68,3 +68,56 @@ This rule may seem to contradict the principle of DRY. But it doesn't really. It
 * [You Are not Going to Need It](http://martinfowler.com/bliki/Yagni.html)
 * [The Principles of Good Programming](http://www.artima.com/weblogs/viewpost.jsp?thread=331531)
 * [Self Testing Code](http://martinfowler.com/bliki/SelfTestingCode.html)
+
+## Style
+
+As simple as possible but no simpler.
+
+## Comments
+
+Comments should be kept to a minimum. If the purpose of a bit of code is so obtuse that you feel it should be heavily commented. Perhaps try writing better variable names. Or break discrete actions into named functions that clearly communicate what they are doing. 
+
+Good comments explain an exceptional circumstance. The **reason** behind a necessary hack that would otherwise confuse the reader. 
+
+    # Workaround for floating point bug in <foo> package, 
+    # see issue on github here: https://....
+
+    // If we don't hold a global reference here 
+    // the object gets garbage collected which breaks xyz
+
+Bad comments re-explain perfectly readable code and are full of lies. The lies aren't usually intentional. But once a piece of code has been updated three times without the comment being changed then  you can be sure they'll exist. 
+
+    start = time.time()
+    while start + 20 < time.time() :
+        # loops until 10 seconds have passed 
+
+    // wibble is an instance of our comms object 
+    var wibble = new EggBeater() 
+
+Bad comments confuse programmers by making them doubt the intentions of a piece of code. 
+
+The **real** comments on a piece of code's expected behaviour can be found in the unit tests. These are always up to date and truthful. Because otherwise they simply won't work. Comments on the expected behaviour of the entire system can be found in the functional tests. 
+
+### Documentation
+
+Comments should not be confused with documentation. All external facing APIs need documentation. Python has the ability to extract doc strings and use them so perhaps we should do that. 
+
+### Python 
+
+We use PEP8. Install it and run it. 
+
+Variables, functions, and method names are all `under_scored`, only `CONSTANTS` and `ClassNames` contain capitalization. 
+
+The standard quote mark is the `"`. So prefer it, and only use `'` when required to by the contents of the internal string. 
+
+### JavaScript
+
+It's recommended to use the default style guide recommended by jsHint.
+
+### Golang
+
+Gofmt is pretty much all we need here
+
+Maybe incorporate this presentation. Lots of really nice points here: 
+
+http://www.slideshare.net/pirhilton/how-to-name-things-the-hardest-problem-in-programming
