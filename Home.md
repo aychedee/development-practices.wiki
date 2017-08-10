@@ -62,6 +62,22 @@ If there are repeating blocks of code they should be refactored into functions. 
 
 This rule may seem to contradict the principle of DRY. But it doesn't really. It just softens it and makes your work less frustrating. This principle is simple. Wait until you see a pattern occur three times before you try and generalise it. So copy that hunk of code once. But if you find yourself doing it for a third time then now would be a good time to refactor it out into a function. Some kind of reusable abstraction that makes our code easier to read and work with. This rule helps you avoid wasting time thinking too much about a simple bit of code that will never be reused. It's simple! Great! No need to create any abstraction around it. Wait until you know it's going to be used repeatedly and then make it beautiful. 
 
+### Use descriptive names
+
+Whenever you're writing, reviewing, or refactoring code. Ask yourself. What does this variable represent? What can I call it that makes it easier for future readers to understand what it is? This is key to readability. 
+
+Create additional variables or functions where things are confusing, this can give great clarity to code. Instead of 
+
+    if ((condition_x and condition_y) or not condition_z)
+        do ring_bell()
+
+You might write:
+
+    door_can_be_opened = ((condition_x and condition_y) or not condition_z)
+
+    if door_can_be_opened
+       do ring_bell()
+
 ## Educational Resources
 * [Why Unit Testing?](http://jeffknupp.com/blog/2013/12/09/improve-your-python-understanding-unit-testing/)
 * [Why use pull requests?](http://blog.doismellburning.co.uk/2015/05/29/some-things-id-like-you-to-do-when-writing-software/)
