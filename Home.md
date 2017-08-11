@@ -62,6 +62,12 @@ If there are repeating blocks of code they should be refactored into functions. 
 
 This rule may seem to contradict the principle of DRY. But it doesn't really. It just softens it and makes your work less frustrating. This principle is simple. Wait until you see a pattern occur three times before you try and generalise it. So copy that hunk of code once. But if you find yourself doing it for a third time then now would be a good time to refactor it out into a function. Some kind of reusable abstraction that makes our code easier to read and work with. This rule helps you avoid wasting time thinking too much about a simple bit of code that will never be reused. It's simple! Great! No need to create any abstraction around it. Wait until you know it's going to be used repeatedly and then make it beautiful. 
 
+### Leave things better than you found them
+
+When you make a change to the code base you should always leave it slightly better than you found it. If you're touching a class, or modifying a function, take some time to refactor it. Add or update the comment. Remove an unused import. Restructure a conditional so that it's not a double negative. 
+
+And NEVER ever make a mess. Everyone making small improvements can pull a code base back from the edge. 
+
 ### Use descriptive names
 
 Whenever you're writing, reviewing, or refactoring code. Ask yourself. What does this variable represent? What can I call it that makes it easier for future readers to understand what it is? This is key to readability. 
